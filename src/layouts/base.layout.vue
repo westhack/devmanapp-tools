@@ -2,10 +2,10 @@
 import { IconHeart, IconHome, IconMenu2, IconPaint } from '@tabler/icons-vue';
 
 import { storeToRefs } from 'pinia';
-import { useAppTheme } from '@/ui/theme/themes';
 import HeroGradient from '../assets/hero-gradient.svg?component';
 import MenuLayout from '../components/MenuLayout.vue';
 import NavbarButtons from '../components/NavbarButtons.vue';
+import { useAppTheme } from '@/ui/theme/themes';
 import { useStyleStore } from '@/stores/style.store';
 import { config } from '@/config';
 import type { ToolCategory } from '@/tools/tools.types';
@@ -35,10 +35,10 @@ const tools = computed<ToolCategory[]>(() => [
     <template #sider>
       <RouterLink to="/" class="hero-wrapper">
         <div v-if="!styleStore.isMenuCollapsed">
-          <HeroGradient class="gradient"/>
+          <HeroGradient class="gradient" />
           <div class="text-wrapper">
             <div class="title">
-              IT - TOOLS
+              DEVMANAPP - TOOLS
             </div>
             <div class="divider" />
             <div class="subtitle">
@@ -61,29 +61,12 @@ const tools = computed<ToolCategory[]>(() => [
 
         <div class="footer">
           <div>
-            IT-Tools
+            © {{ new Date().getFullYear() }} 开发者工具箱 | Powered by
 
-            <c-link target="_blank" rel="noopener" :href="`https://github.com/CorentinTh/it-tools/tree/v${version}`">
-              v{{ version }}
+            <c-link target="_blank" rel="noopener" href="https://github.com/CorentinTh/it-tools">
+              it-tools
             </c-link>
-
-            <template v-if="commitSha && commitSha.length > 0">
-              -
-              <c-link
-                target="_blank"
-                rel="noopener"
-                type="primary"
-                :href="`https://github.com/CorentinTh/it-tools/tree/${commitSha}`"
-              >
-                {{ commitSha }}
-              </c-link>
-            </template>
-          </div>
-          <div>
-            © {{ new Date().getFullYear() }}
-            <c-link target="_blank" rel="noopener" href="https://corentin.tech?utm_source=it-tools&utm_medium=footer">
-              Corentin Thomasset
-            </c-link>
+            (GPL-3.0 License)
           </div>
         </div>
       </div>
@@ -218,4 +201,3 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 </style>
-

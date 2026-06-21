@@ -5,14 +5,18 @@
 </picture>
 
 <p align="center">
-Useful tools for developer and people working in IT. <a href="https://it-tools.tech">Try it!</a>
+  <a href="README.md">English</a> | <a href="README-zh.md">简体中文</a> 
+</p>
+
+<p align="center">
+Useful tools for developer and people working in IT. <a href="https://tools.devmanapp.com">Try it!</a>
 </p>
 
 ## Functionalities and roadmap
 
-Please check the [issues](https://github.com/CorentinTh/it-tools/issues) to see if some feature listed to be implemented.
+Please check the [issues](https://github.com/westhack/devmanapp-tools/issues) to see if some feature listed to be implemented.
 
-You have an idea of a tool? Submit a [feature request](https://github.com/CorentinTh/it-tools/issues/new/choose)!
+You have an idea of a tool? Submit a [feature request](https://github.com/westhack/devmanapp-tools/issues/new/choose)!
 
 ## Self host
 
@@ -115,7 +119,7 @@ It will create a directory in `src/tools` with the correct files, and a the impo
 
 Big thanks to all the people who have already contributed!
 
-[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/corentinth/it-tools/graphs/contributors)
+[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/westhack/devmanapp-tools/graphs/contributors)
 
 ## Credits
 
@@ -130,4 +134,4 @@ Contributor graph is generated using [contrib.rocks](https://contrib.rocks/previ
 
 ## License
 
-This project is under the [GNU GPLv3](LICENSE).
+This toolbox is modified/deployed based on the open-source project [it-tools](https://github.com/CorentinTh/it-tools) and is open-sourced under the [GNU GPLv3](LICENSE) license.

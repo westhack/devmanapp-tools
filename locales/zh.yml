@@ -15,35 +15,42 @@ home:
     p1: 给我们 Star
     githubRepository: GitHub 仓库
     p2: 关注我们的
-    twitterXAccount: IT-Tools X 账号
+    twitterXAccount: Devmanapp-Tools X 账号
     thankYou: 感谢您的支持！
   nav:
     github: GitHub 仓库
     githubRepository: GitHub 仓库
     twitterX: Twitter 账号
-    twitterXAccount: IT-Tools X 账号
-    about: 关于 IT-Tools
+    twitterXAccount: Devmanapp-Tools X 账号
+    about: 关于 Devmanapp-Tools
     aboutLabel: 关于
     darkMode: 深色模式
     lightMode: 浅色模式
     mode: 颜色模式
 about:
   content: >
-    # 关于 IT-Tools
+    # 关于 devmanapp-tools
 
-    IT-Tools 由 [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) 用 ❤ 开发，汇集了对开发人员和 IT 从业者有用的工具。如果对您有帮助，请将其分享给您的朋友，并且添加到收藏夹中！
+    `devmanapp-tools` 是一个为开发者和 IT 从业人员量身定制的实用工具箱。它汇集了开发、调试、格式化、加密等日常高频使用的线上工具，旨在提升你的工作效率。
 
-    IT-Tools 永久免费且开源（GPL-3.0 许可证），但需要资金用于托管和续订域名。如果您想支持我的工作，并鼓励我添加更多工具，请考虑通过 [赞助我](https://www.buymeacoffee.com/cthmsst) 进行支持。
+    **开源与致谢声明**
+    本项目基于优秀的开源项目 [IT-Tools](https://github.com/CorentinTh/it-tools)（原作者：[Corentin Thomasset](https://corentin.tech)）进行二次开发与定制。我们在此对原作者的无私奉献表示衷心的感谢！
+    根据 **GPL-3.0 许可证**的要求，本项目同样完全开源且免费。我们对原项目的网站名称、部分配置及部分功能进行了适配与修改，你可以在我们的 GitHub 仓库查看完整的修改代码。
 
-    ## 技术
+    如果你觉得这个工具箱对你有帮助，欢迎将它分享给更多的朋友，或者在 GitHub 上为我们点一个 ⭐ Star！
 
-    IT-Tools 采用 Vue.js（Vue 3）和 Naive UI 组件库开发，并由 Vercel 托管和持续部署。某些工具使用了第三方开源库，您可以在仓库的 [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) 文件中找到完整的列表。
+    ## 技术栈
 
-    ## 发现了 Bug？缺少工具？
+    `devmanapp-tools` 继承了原项目优秀的现代化技术架构，具备极佳的响应速度和用户体验：
 
-    如果目前这里没有您需要的工具，并且您认为它可能有用，欢迎在 GitHub 仓库的 [issues](https://github.com/CorentinTh/it-tools/issues/new/choose) 中提交新增功能的请求。
+    * **核心框架：** Vue.js (Vue 3)
+    * **组件库：** Ant Design Vue
+    * **构建与部署：** Vite / Vercel
 
-    如果您发现了 Bug，或者某些功能未能按预期工作，请在 GitHub 仓库的 [issues](https://github.com/CorentinTh/it-tools/issues/new/choose) 中提交错误报告。
+    ## 发现 Bug 或有新需求？
+
+    * 如果你在使用 `devmanapp-tools` 的过程中发现了任何问题，或者希望加入新的工具，欢迎在我们的 [GitHub Issues](https://github.com/westhack/devmanapp-tools/issues) 提交反馈。
+    * 如果你对原始核心功能有更通用的建议，也欢迎前往原作者的 [IT-Tools 仓库](https://github.com/CorentinTh/it-tools) 贡献力量。
 
 404:
   notFound: 404 页面不存在
