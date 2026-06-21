@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { computeChmodOctalRepresentation, computeChmodSymbolicRepresentation } from './chmod-calculator.service';
 
 import type { Group, Scope } from './chmod-calculator.types';
 
-const themeVars = useThemeVars();
+const theme = useAppTheme();
 
 const scopes: { scope: Scope; title: string }[] = [
   { scope: 'read', title: 'Read (4)' },
@@ -27,33 +27,36 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
 
 <template>
   <div>
-    <n-table :bordered="false" :bottom-bordered="false" single-column class="permission-table">
-      <thead>
-        <tr>
-          <th class="text-center" scope="col" />
-          <th class="text-center" scope="col">
-            Owner (u)
-          </th>
-          <th class="text-center" scope="col">
-            Group (g)
-          </th>
-          <th class="text-center" scope="col">
-            Public (o)
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="{ scope, title } of scopes" :key="scope">
-          <td class="line-header">
-            {{ title }}
-          </td>
-          <td v-for="group of groups" :key="group" class="text-center">
-            <!-- <n-switch v-model:value="permissions[group][scope]" /> -->
-            <n-checkbox v-model:checked="permissions[group][scope]" size="large" />
-          </td>
-        </tr>
-      </tbody>
-    </n-table>
+    <div class="ant-table ant-table-wrapper permission-table">
+      <div class="ant-table-content">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead class="ant-table-thead">
+            <tr>
+              <th scope="col" />
+              <th class="text-center" scope="col">
+                Owner (u)
+              </th>
+              <th class="text-center" scope="col">
+                Group (g)
+              </th>
+              <th class="text-center" scope="col">
+                Public (o)
+              </th>
+            </tr>
+          </thead>
+          <tbody class="ant-table-tbody">
+            <tr v-for="{ scope, title } of scopes" :key="scope">
+              <td class="line-header">
+                {{ title }}
+              </td>
+              <td v-for="group of groups" :key="group" class="text-center">
+                <a-checkbox v-model:checked="permissions[group][scope]" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div class="octal-result">
       {{ octal }}
@@ -71,17 +74,29 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
   text-align: center;
   font-size: 50px;
   font-family: monospace;
-  color: v-bind('themeVars.primaryColor');
+  color: v-bind('theme.primary.color');
   margin: 20px 0;
 }
 .permission-table {
+  background: transparent;
+
+  table {
+    background: transparent;
+  }
+
   td,
   th {
     padding: 15px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
 
     @media screen and (max-width: 600px) {
       padding: 5px;
     }
+  }
+
+  th {
+    background: rgba(128, 128, 128, 0.05);
+    font-weight: bold;
   }
 }
 .line-header {
@@ -93,3 +108,4 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
   text-align: center;
 }
 </style>
+

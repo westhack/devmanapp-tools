@@ -29,16 +29,16 @@ function printHtml() {
       label="Your Markdown to convert:"
     />
 
-    <n-divider />
+    <a-divider />
 
-    <n-form-item label="Output HTML:">
+    <a-form-item label="Output HTML:">
       <TextareaCopyable :value="outputHtml" :word-wrap="true" language="html" />
-    </n-form-item>
+    </a-form-item>
 
     <div flex justify-center>
-      <n-button @click="printHtml">
+      <a-button @click="printHtml">
         Print as PDF
-      </n-button>
+      </a-button>
     </div>
   </div>
 </template>

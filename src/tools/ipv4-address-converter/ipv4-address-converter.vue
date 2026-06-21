@@ -42,7 +42,7 @@ const { attrs: validationAttrs } = useValidation({
   <div>
     <c-input-text v-model:value="rawIpAddress" label="The ipv4 address:" placeholder="The ipv4 address..." />
 
-    <n-divider />
+    <a-divider />
 
     <input-copyable
       v-for="{ label, value } of convertedSections"

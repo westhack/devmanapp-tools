@@ -160,7 +160,7 @@ const items: MenuItem[] = [
 <template>
   <div flex items-center>
     <template v-for="(item, index) in items">
-      <n-divider v-if="item.type === 'divider'" :key="`divider${index}`" vertical />
+      <a-divider v-if="item.type === 'divider'" :key="`divider${index}`" type="vertical" />
       <MenuBarItem v-else-if="item.type === 'button'" :key="index" v-bind="item" />
     </template>
   </div>

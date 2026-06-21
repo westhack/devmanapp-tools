@@ -76,7 +76,7 @@ function onSwitchStartEndClicked() {
       />
     </div>
 
-    <n-table v-if="showResult" data-test-id="result">
+    <a-table v-if="showResult" data-test-id="result" :pagination="false" :bordered="true" size="small">
       <thead>
         <tr>
           <th scope="col">
@@ -99,21 +99,24 @@ function onSwitchStartEndClicked() {
           :new-value="getNewValue(result)"
         />
       </tbody>
-    </n-table>
-    <n-alert
+    </a-table>
+    <a-alert
       v-else-if="startIpValidation.isValid && endIpValidation.isValid"
-      title="Invalid combination of start and end IPv4 address"
+      message="Invalid combination of start and end IPv4 address"
       type="error"
+      show-icon
     >
-      <div my-3 op-70>
-        The end IPv4 address is lower than the start IPv4 address. This is not valid and no result could be calculated.
-        In the most cases the solution to solve this problem is to change start and end address.
-      </div>
+      <template #description>
+        <div my-3 op-70>
+          The end IPv4 address is lower than the start IPv4 address. This is not valid and no result could be calculated.
+          In the most cases the solution to solve this problem is to change start and end address.
+        </div>
 
-      <c-button @click="onSwitchStartEndClicked">
-        <n-icon mr-2 :component="Exchange" depth="3" size="22" />
-        Switch start and end IPv4 address
-      </c-button>
-    </n-alert>
+        <c-button @click="onSwitchStartEndClicked">
+          <component :is="Exchange" style="width: 22px; height: 22px; vertical-align: middle; margin-right: 8px; opacity: 0.7;" />
+          Switch start and end IPv4 address
+        </c-button>
+      </template>
+    </a-alert>
   </div>
 </template>

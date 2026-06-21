@@ -82,50 +82,46 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: 'Passphrase
 
 <template>
   <div>
-    <n-grid cols="3" x-gap="12">
-      <n-gi span="1">
+    <a-row :gutter="[12, 12]">
+      <a-col :span="8">
         <c-select
           v-model:value="language"
           searchable
           label="Language:"
           :options="Object.keys(languages)"
         />
-      </n-gi>
-      <n-gi span="2">
-        <n-form-item
+      </a-col>
+      <a-col :span="16">
+        <a-form-item
           label="Entropy (seed):"
-          :feedback="entropyValidation.message"
-          :validation-status="entropyValidation.status"
+          :help="entropyValidation.message"
+          :validate-status="entropyValidation.status === 'error' ? 'error' : ''"
         >
-          <n-input-group>
-            <c-input-text v-model:value="entropy" placeholder="Your string..." />
+          <a-input-group compact style="display: flex;">
+            <c-input-text v-model:value="entropy" placeholder="Your string..." style="flex: 1" />
 
             <c-button @click="refreshEntropy()">
-              <n-icon size="22">
-                <Refresh />
-              </n-icon>
+              <component :is="Refresh" style="width: 22px; height: 22px; vertical-align: middle;" />
             </c-button>
             <c-button @click="copyEntropy()">
-              <n-icon size="22">
-                <Copy />
-              </n-icon>
+              <component :is="Copy" style="width: 22px; height: 22px; vertical-align: middle;" />
             </c-button>
-          </n-input-group>
-        </n-form-item>
-      </n-gi>
-    </n-grid>
-    <n-form-item
+          </a-input-group>
+        </a-form-item>
+      </a-col>
+    </a-row>
+    <a-form-item
       label="Passphrase (mnemonic):"
-      :feedback="mnemonicValidation.message"
-      :validation-status="mnemonicValidation.status"
+      :help="mnemonicValidation.message"
+      :validate-status="mnemonicValidation.status === 'error' ? 'error' : ''"
     >
-      <n-input-group>
-        <c-input-text v-model:value="passphrase" placeholder="Your mnemonic..." raw-text />
+      <a-input-group compact style="display: flex;">
+        <c-input-text v-model:value="passphrase" placeholder="Your mnemonic..." raw-text style="flex: 1" />
 
         <c-button @click="copyPassphrase()">
-          <n-icon size="22" :component="Copy" />
+          <component :is="Copy" style="width: 22px; height: 22px; vertical-align: middle;" />
         </c-button>
-      </n-input-group>
-    </n-form-item>
+      </a-input-group>
+    </a-form-item>
   </div>
 </template>

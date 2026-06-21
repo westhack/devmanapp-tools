@@ -16,7 +16,7 @@ const { isDarkTheme } = toRefs(styleStore);
       rel="noopener noreferrer"
       :aria-label="$t('home.nav.githubRepository')"
     >
-      <n-icon size="25" :component="IconBrandGithub" />
+      <component :is="IconBrandGithub" style="width: 25px; height: 25px; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
 
@@ -29,25 +29,24 @@ const { isDarkTheme } = toRefs(styleStore);
       target="_blank"
       :aria-label="$t('home.nav.twitterXAccount')"
     >
-      <n-icon size="25" :component="IconBrandX" />
+      <component :is="IconBrandX" style="width: 25px; height: 25px; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
 
   <c-tooltip :tooltip="$t('home.nav.about')" position="bottom">
     <c-button circle variant="text" to="/about" :aria-label="$t('home.nav.aboutLabel')">
-      <n-icon size="25" :component="IconInfoCircle" />
+      <component :is="IconInfoCircle" style="width: 25px; height: 25px; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
   <c-tooltip :tooltip="isDarkTheme ? $t('home.nav.lightMode') : $t('home.nav.darkMode')" position="bottom">
     <c-button circle variant="text" :aria-label="$t('home.nav.mode')" @click="() => styleStore.toggleDark()">
-      <n-icon v-if="isDarkTheme" size="25" :component="IconSun" />
-      <n-icon v-else size="25" :component="IconMoon" />
+      <component :is="isDarkTheme ? IconSun : IconMoon" style="width: 25px; height: 25px; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
 </template>
 
 <style lang="less" scoped>
-.n-button {
+.c-button {
   &:not(:last-child) {
     margin-right: 5px;
   }

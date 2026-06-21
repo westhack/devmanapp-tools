@@ -78,9 +78,9 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
             placeholder="Your WiFi SSID..."
             mb-6
           />
-          <n-checkbox v-model:checked="isHiddenSSID">
+          <a-checkbox v-model:checked="isHiddenSSID">
             Hidden SSID
-          </n-checkbox>
+          </a-checkbox>
         </div>
         <c-input-text
           v-if="encryption !== 'nopass'"
@@ -117,9 +117,9 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
             placeholder="Your EAP Identity..."
             mb-6
           />
-          <n-checkbox v-model:checked="eapAnonymous">
+          <a-checkbox v-model:checked="eapAnonymous">
             Anonymous?
-          </n-checkbox>
+          </a-checkbox>
         </div>
         <c-select
           v-if="encryption === 'WPA2-EAP'"
@@ -131,14 +131,14 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
           :options="EAPPhase2Methods.map((method) => ({ label: method, value: method }))"
           searchable mb-4
         />
-        <n-form label-width="130" label-placement="left">
-          <n-form-item label="Foreground color:">
-            <n-color-picker v-model:value="foreground" :modes="['hex']" />
-          </n-form-item>
-          <n-form-item label="Background color:">
-            <n-color-picker v-model:value="background" :modes="['hex']" />
-          </n-form-item>
-        </n-form>
+        <a-form :label-col="{ style: { width: '130px' } }">
+          <a-form-item label="Foreground color:">
+            <a-input v-model:value="foreground" type="color" style="width: 100px; padding: 0; border: none; height: 32px;" />
+          </a-form-item>
+          <a-form-item label="Background color:">
+            <a-input v-model:value="background" type="color" style="width: 100px; padding: 0; border: none; height: 32px;" />
+          </a-form-item>
+        </a-form>
       </div>
       <div v-if="qrcode">
         <div flex flex-col items-center gap-3>

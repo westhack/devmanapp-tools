@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 import Memo from './regex-memo.content.md';
 
-const themeVars = useThemeVars();
+const appTheme = useAppTheme();
 </script>
 
 <template>
@@ -15,7 +15,7 @@ const themeVars = useThemeVars();
 ::v-deep(pre) {
   margin: 0;
   padding: 15px 22px;
-  background-color: v-bind('themeVars.cardColor');
+  background-color: v-bind('appTheme.default.color');
   border-radius: 4px;
   overflow: auto;
 }
@@ -23,10 +23,11 @@ const themeVars = useThemeVars();
   border-collapse: collapse;
 }
 ::v-deep(table), ::v-deep(td), ::v-deep(th) {
-  border: 1px solid v-bind('themeVars.textColor1');
+  border: 1px solid v-bind('appTheme.text.mutedColor');
   padding: 5px;
 }
 ::v-deep(a) {
-  color: v-bind('themeVars.textColor1');
+  color: v-bind('appTheme.primary.color');
 }
 </style>
+

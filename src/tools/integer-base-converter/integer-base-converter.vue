@@ -36,14 +36,12 @@ const error = computed(() =>
     <c-card>
       <c-input-text v-model:value="input" label="Input number" placeholder="Put your number here (ex: 42)" label-position="left" label-width="110px" mb-2 label-align="right" />
 
-      <n-form-item label="Input base" label-placement="left" label-width="110" :show-feedback="false">
-        <n-input-number v-model:value="inputBase" max="64" min="2" placeholder="Put your input base here (ex: 10)" w-full />
-      </n-form-item>
+      <a-form-item label="Input base" :label-col="{ style: { width: '110px' } }" :wrapper-col="{ span: 24 }" style="display: flex;">
+        <a-input-number v-model:value="inputBase" :max="64" :min="2" placeholder="Put your input base here (ex: 10)" style="width: 100%" />
+      </a-form-item>
 
-      <n-alert v-if="error" style="margin-top: 25px" type="error">
-        {{ error }}
-      </n-alert>
-      <n-divider />
+      <a-alert v-if="error" style="margin-top: 25px" type="error" :message="error" show-icon />
+      <a-divider />
 
       <InputCopyable
         label="Binary (2)"
@@ -81,10 +79,10 @@ const error = computed(() =>
       />
 
       <div flex items-baseline>
-        <n-input-group style="width: 160px; margin-right: 10px">
-          <n-input-group-label> Custom: </n-input-group-label>
-          <n-input-number v-model:value="outputBase" max="64" min="2" />
-        </n-input-group>
+        <a-input-group compact style="width: 160px; margin-right: 10px; display: flex;">
+          <a-input value="Custom:" readonly style="width: 80px; background-color: #f5f5f5;" />
+          <a-input-number v-model:value="outputBase" :max="64" :min="2" style="width: 80px;" />
+        </a-input-group>
 
         <InputCopyable
           flex-1

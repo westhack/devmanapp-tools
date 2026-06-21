@@ -26,9 +26,9 @@ const b64ValidationWatch = [decodeUrlSafe];
 
 <template>
   <c-card title="String to base64">
-    <n-form-item label="Encode URL safe" label-placement="left">
-      <n-switch v-model:value="encodeUrlSafe" />
-    </n-form-item>
+    <a-form-item label="Encode URL safe" :label-col="{ span: 24 }">
+      <a-switch v-model:checked="encodeUrlSafe" />
+    </a-form-item>
     <c-input-text
       v-model:value="textInput"
       multiline
@@ -57,9 +57,9 @@ const b64ValidationWatch = [decodeUrlSafe];
   </c-card>
 
   <c-card title="Base64 to string">
-    <n-form-item label="Decode URL safe" label-placement="left">
-      <n-switch v-model:value="decodeUrlSafe" />
-    </n-form-item>
+    <a-form-item label="Decode URL safe" :label-col="{ span: 24 }">
+      <a-switch v-model:checked="decodeUrlSafe" />
+    </a-form-item>
     <c-input-text
       v-model:value="base64Input"
       multiline

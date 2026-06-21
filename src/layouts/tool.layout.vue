@@ -35,9 +35,9 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
     <div class="tool-layout">
       <div class="tool-header">
         <div flex flex-nowrap items-center justify-between>
-          <n-h1>
+          <h1 class="tool-title">
             {{ toolTitle }}
-          </n-h1>
+          </h1>
 
           <div>
             <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
@@ -68,7 +68,7 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
   gap: 16px;
 
   ::v-deep(& > *) {
-    flex: 0 1 600px;
+    flex: 0 1 100%;
   }
 }
 
@@ -81,7 +81,7 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
     padding: 40px 0;
     width: 100%;
 
-    .n-h1 {
+    .tool-title {
       opacity: 0.9;
       font-size: 40px;
       font-weight: 400;

@@ -23,11 +23,13 @@ const { copy } = useCopy({ source: header, text: 'Header copied to the clipboard
     />
 
     <c-card>
-      <n-statistic label="Authorization header:" class="header">
-        <n-scrollbar x-scrollable style="max-width: 550px; margin-bottom: -10px; padding-bottom: 10px" trigger="none">
-          {{ header }}
-        </n-scrollbar>
-      </n-statistic>
+      <a-statistic title="Authorization header:">
+        <template #formatter>
+          <div style="font-family: monospace; font-size: 17px; white-space: nowrap; overflow-x: auto; max-width: 550px;">
+            {{ header }}
+          </div>
+        </template>
+      </a-statistic>
     </c-card>
     <div mt-5 flex justify-center>
       <c-button @click="copy()">

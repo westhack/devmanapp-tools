@@ -95,20 +95,24 @@ const countriesOptions = getCountries().map(code => ({
       mb-5
     />
 
-    <n-table v-if="parsedDetails">
-      <tbody>
-        <tr v-for="{ label, value } in parsedDetails" :key="label">
-          <td font-bold>
-            {{ label }}
-          </td>
-          <td>
-            <span-copyable v-if="value" :value="value" />
-            <span v-else op-70>
-              Unknown
-            </span>
-          </td>
-        </tr>
-      </tbody>
-    </n-table>
+    <div v-if="parsedDetails" class="ant-table ant-table-wrapper">
+      <div class="ant-table-content">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tbody class="ant-table-tbody">
+            <tr v-for="{ label, value } in parsedDetails" :key="label">
+              <td font-bold style="width: 200px">
+                {{ label }}
+              </td>
+              <td>
+                <span-copyable v-if="value" :value="value" />
+                <span v-else op-70>
+                  Unknown
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </template>

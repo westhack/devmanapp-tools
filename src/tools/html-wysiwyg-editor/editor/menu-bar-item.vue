@@ -8,7 +8,7 @@ const { icon, title, action, isActive } = toRefs(props);
 <template>
   <c-tooltip :tooltip="title">
     <c-button circle variant="text" :type="isActive?.() ? 'primary' : 'default'" @click="action">
-      <n-icon :component="icon" />
+      <component :is="icon" style="width: 1.2em; height: 1.2em; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
 </template>

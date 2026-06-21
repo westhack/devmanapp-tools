@@ -104,28 +104,28 @@ watchEffect(
       <router-link target="_blank" to="/regex-memo" mb-1 mt-1>
         See Regular Expression Cheatsheet
       </router-link>
-      <n-space>
-        <n-checkbox v-model:checked="global">
+      <a-space>
+        <a-checkbox v-model:checked="global">
           <span title="Global search">Global search. (<code>g</code>)</span>
-        </n-checkbox>
-        <n-checkbox v-model:checked="ignoreCase">
+        </a-checkbox>
+        <a-checkbox v-model:checked="ignoreCase">
           <span title="Case-insensitive search">Case-insensitive search. (<code>i</code>)</span>
-        </n-checkbox>
-        <n-checkbox v-model:checked="multiline">
+        </a-checkbox>
+        <a-checkbox v-model:checked="multiline">
           <span title="Allows ^ and $ to match next to newline characters.">Multiline(<code>m</code>)</span>
-        </n-checkbox>
-        <n-checkbox v-model:checked="dotAll">
+        </a-checkbox>
+        <a-checkbox v-model:checked="dotAll">
           <span title="Allows . to match newline characters.">Singleline(<code>s</code>)</span>
-        </n-checkbox>
-        <n-checkbox v-model:checked="unicode">
+        </a-checkbox>
+        <a-checkbox v-model:checked="unicode">
           <span title="Unicode; treat a pattern as a sequence of Unicode code points.">Unicode(<code>u</code>)</span>
-        </n-checkbox>
-        <n-checkbox v-model:checked="unicodeSets">
+        </a-checkbox>
+        <a-checkbox v-model:checked="unicodeSets">
           <span title="An upgrade to the u mode with more Unicode features.">Unicode Sets (<code>v</code>)</span>
-        </n-checkbox>
-      </n-space>
+        </a-checkbox>
+      </a-space>
 
-      <n-divider />
+      <a-divider />
 
       <c-input-text
         v-model:value="text"
@@ -137,44 +137,48 @@ watchEffect(
     </c-card>
 
     <c-card title="Matches" mb-1 mt-3>
-      <n-table v-if="results?.length > 0">
-        <thead>
-          <tr>
-            <th scope="col">
-              Index in text
-            </th>
-            <th scope="col">
-              Value
-            </th>
-            <th scope="col">
-              Captures
-            </th>
-            <th scope="col">
-              Groups
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="match of results" :key="match.index">
-            <td>{{ match.index }}</td>
-            <td>{{ match.value }}</td>
-            <td>
-              <ul>
-                <li v-for="capture in match.captures" :key="capture.name">
-                  "{{ capture.name }}" = {{ capture.value }} [{{ capture.start }} - {{ capture.end }}]
-                </li>
-              </ul>
-            </td>
-            <td>
-              <ul>
-                <li v-for="group in match.groups" :key="group.name">
-                  "{{ group.name }}" = {{ group.value }} [{{ group.start }} - {{ group.end }}]
-                </li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </n-table>
+      <div v-if="results?.length > 0" class="ant-table ant-table-wrapper">
+        <div class="ant-table-content">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead class="ant-table-thead">
+              <tr>
+                <th scope="col">
+                  Index in text
+                </th>
+                <th scope="col">
+                  Value
+                </th>
+                <th scope="col">
+                  Captures
+                </th>
+                <th scope="col">
+                  Groups
+                </th>
+              </tr>
+            </thead>
+            <tbody class="ant-table-tbody">
+              <tr v-for="match of results" :key="match.index">
+                <td>{{ match.index }}</td>
+                <td>{{ match.value }}</td>
+                <td>
+                  <ul style="padding-left: 16px; margin: 0;">
+                    <li v-for="capture in match.captures" :key="capture.name">
+                      "{{ capture.name }}" = {{ capture.value }} [{{ capture.start }} - {{ capture.end }}]
+                    </li>
+                  </ul>
+                </td>
+                <td>
+                  <ul style="padding-left: 16px; margin: 0;">
+                    <li v-for="group in match.groups" :key="group.name">
+                      "{{ group.name }}" = {{ group.value }} [{{ group.start }} - {{ group.end }}]
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <c-alert v-else>
         No match
       </c-alert>

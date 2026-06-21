@@ -33,27 +33,27 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 
 <template>
   <div>
-    <n-form label-placement="left" label-width="100">
+    <a-form :label-col="{ style: { width: '100px' } }" layout="horizontal">
       <div flex gap-3>
-        <n-form-item label="Width (in px)" flex-1>
-          <n-input-number v-model:value="width" placeholder="SVG width..." min="1" />
-        </n-form-item>
-        <n-form-item label="Background" flex-1>
-          <n-color-picker v-model:value="bgColor" :modes="['hex']" />
-        </n-form-item>
+        <a-form-item label="Width (in px)" style="flex: 1">
+          <a-input-number v-model:value="width" placeholder="SVG width..." :min="1" style="width: 100%" />
+        </a-form-item>
+        <a-form-item label="Background" style="flex: 1">
+          <a-input v-model:value="bgColor" type="color" style="width: 100%; padding: 0; border: none; height: 32px;" />
+        </a-form-item>
       </div>
       <div flex gap-3>
-        <n-form-item label="Height (in px)" flex-1>
-          <n-input-number v-model:value="height" placeholder="SVG height..." min="1" />
-        </n-form-item>
-        <n-form-item label="Text color" flex-1>
-          <n-color-picker v-model:value="fgColor" :modes="['hex']" />
-        </n-form-item>
+        <a-form-item label="Height (in px)" style="flex: 1">
+          <a-input-number v-model:value="height" placeholder="SVG height..." :min="1" style="width: 100%" />
+        </a-form-item>
+        <a-form-item label="Text color" style="flex: 1">
+          <a-input v-model:value="fgColor" type="color" style="width: 100%; padding: 0; border: none; height: 32px;" />
+        </a-form-item>
       </div>
       <div flex gap-3>
-        <n-form-item label="Font size" flex-1>
-          <n-input-number v-model:value="fontSize" placeholder="Font size..." min="1" />
-        </n-form-item>
+        <a-form-item label="Font size" style="flex: 1">
+          <a-input-number v-model:value="fontSize" placeholder="Font size..." :min="1" style="width: 100%" />
+        </a-form-item>
 
         <c-input-text
           v-model:value="customText"
@@ -65,18 +65,18 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
           flex-1
         />
       </div>
-      <n-form-item label="Use exact size" label-placement="left">
-        <n-switch v-model:value="useExactSize" />
-      </n-form-item>
-    </n-form>
-
-    <n-form-item label="SVG HTML element">
+      <a-form-item label="Use exact size">
+        <a-switch v-model:checked="useExactSize" />
+      </a-form-item>
+    </a-form>
+<div style="width: 500px">
+    <a-form-item label="SVG HTML element" :label-col="{ span: 24 }">
       <TextareaCopyable :value="svgString" copy-placement="none" />
-    </n-form-item>
-    <n-form-item label="SVG in Base64">
+    </a-form-item>
+    <a-form-item label="SVG in Base64" :label-col="{ span: 24 }">
       <TextareaCopyable :value="base64" copy-placement="none" />
-    </n-form-item>
-
+    </a-form-item>
+</div>
     <div flex justify-center gap-3>
       <c-button @click="copySVG()">
         Copy svg
@@ -92,6 +92,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
 
   <img :src="base64" alt="Image">
 </template>
+
 
 <style lang="less" scoped>
 .n-input-number {

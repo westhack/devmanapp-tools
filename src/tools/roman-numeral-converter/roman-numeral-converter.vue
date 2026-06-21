@@ -43,13 +43,17 @@ const { copy: copyArabic } = useCopy({ source: () => String(outputNumeral), text
   <div>
     <c-card title="Arabic to roman">
       <div flex items-center justify-between>
-        <n-form-item v-bind="validationNumeral as any">
-          <n-input-number v-model:value="inputNumeral" :min="1" style="width: 200px" :show-button="false" />
-        </n-form-item>
+        <a-form-item
+          :help="validationNumeral.feedback"
+          :validate-status="validationNumeral['validation-status'] === 'error' ? 'error' : ''"
+          style="margin-bottom: 0"
+        >
+          <a-input-number v-model:value="inputNumeral" :min="1" style="width: 200px" :controls="false" />
+        </a-form-item>
         <div class="result">
           {{ outputRoman }}
         </div>
-        <c-button autofocus :disabled="validationNumeral.validationStatus === 'error'" @click="copyRoman()">
+        <c-button autofocus :disabled="validationNumeral['validation-status'] === 'error'" @click="copyRoman()">
           Copy
         </c-button>
       </div>

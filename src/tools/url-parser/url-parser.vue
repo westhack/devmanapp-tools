@@ -34,7 +34,7 @@ const properties: { title: string; key: keyof URL }[] = [
       :validation-rules="urlValidationRules"
     />
 
-    <n-divider />
+    <a-divider />
 
     <InputCopyable
       v-for="{ title, key } in properties"

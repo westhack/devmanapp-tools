@@ -1,5 +1,3 @@
-import type { SelectGroupOption, SelectOption } from 'naive-ui';
-
 export type { OGSchemaType, OGSchemaTypeElementInput, OGSchemaTypeElementSelect, OGSchemaTypeElementInputMultiple };
 
 interface OGSchemaTypeElementBase {
@@ -18,10 +16,11 @@ interface OGSchemaTypeElementInputMultiple extends OGSchemaTypeElementBase {
 
 interface OGSchemaTypeElementSelect extends OGSchemaTypeElementBase {
   type: 'select'
-  options: Array<SelectOption | SelectGroupOption>
+  options: Array<any>
 }
 
 interface OGSchemaType {
   name: string
   elements: (OGSchemaTypeElementSelect | OGSchemaTypeElementInput | OGSchemaTypeElementInputMultiple)[]
 }
+

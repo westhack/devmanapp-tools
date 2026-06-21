@@ -10,10 +10,10 @@ const text = ref('');
     <c-input-text v-model:value="text" multiline placeholder="Your text..." rows="5" />
 
     <div mt-5 flex>
-      <n-statistic label="Character count" :value="text.length" flex-1 />
-      <n-statistic label="Word count" :value="text === '' ? 0 : text.split(/\s+/).length" flex-1 />
-      <n-statistic label="Line count" :value="text === '' ? 0 : text.split(/\r\n|\r|\n/).length" flex-1 />
-      <n-statistic label="Byte size" :value="formatBytes(getStringSizeInBytes(text))" flex-1 />
+      <a-statistic title="Character count" :value="text.length" style="flex: 1" />
+      <a-statistic title="Word count" :value="text === '' ? 0 : text.split(/\s+/).length" style="flex: 1" />
+      <a-statistic title="Line count" :value="text === '' ? 0 : text.split(/\r\n|\r|\n/).length" style="flex: 1" />
+      <a-statistic title="Byte size" :value="formatBytes(getStringSizeInBytes(text))" style="flex: 1" />
     </div>
   </c-card>
 </template>

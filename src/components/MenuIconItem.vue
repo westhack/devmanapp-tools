@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 import type { Tool } from '@/tools/tools.types';
 
 const props = defineProps<{ tool: Tool }>();
 const { tool } = toRefs(props);
 
-const theme = useThemeVars();
+const theme = useAppTheme();
 </script>
 
 <template>
   <div class="menu-icon-item">
-    <n-icon :component="tool.icon" />
+    <component :is="tool.icon" class="icon" />
     <div v-if="tool.isNew" class="badge" />
   </div>
 </template>
@@ -18,10 +18,18 @@ const theme = useThemeVars();
 <style lang="less" scoped>
 .menu-icon-item {
   position: relative;
+  display: flex;
+  align-items: center;
+
+  .icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
 
   .badge {
     position: absolute;
-    background-color: v-bind('theme.primaryColor');
+    background-color: v-bind('theme.primary.color');
     border-radius: 10px;
     line-height: 1;
     top: 3px;
@@ -33,3 +41,4 @@ const theme = useThemeVars();
   }
 }
 </style>
+

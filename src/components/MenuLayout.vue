@@ -7,24 +7,23 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
 </script>
 
 <template>
-  <n-layout has-sider>
-    <n-layout-sider
-      bordered
-      collapse-mode="width"
-      :collapsed-width="0"
+  <a-layout has-sider>
+    <a-layout-sider
+      breakpoint="lg"
+      collapsed-width="0"
       :width="240"
       :collapsed="isMenuCollapsed"
-      :show-trigger="false"
-      :native-scrollbar="false"
-      :position="siderPosition"
+      :trigger="null"
+      :theme="styleStore.isDarkTheme ? 'dark' : 'light'"
+      :style="{ position: siderPosition, zIndex: 100 }"
     >
       <slot name="sider" />
-    </n-layout-sider>
-    <n-layout class="content">
+    </a-layout-sider>
+    <a-layout class="content">
       <slot name="content" />
       <div v-show="isSmallScreen && !isMenuCollapsed" class="overlay" @click="isMenuCollapsed = true" />
-    </n-layout>
-  </n-layout>
+    </a-layout>
+  </a-layout>
 </template>
 
 <style lang="less" scoped>
@@ -36,16 +35,22 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
   height: 100%;
   background-color: #00000080;
   cursor: pointer;
+  z-index: 50;
 }
 
 .content {
-  // background-color: #f1f5f9;
-  ::v-deep(.n-layout-scroll-container) {
-    padding: 26px;
-  }
+  height: 100vh;
+  overflow-y: auto;
+  padding: 26px;
 }
 
-.n-layout {
+.a-layout {
   height: 100vh;
 }
+
+.ant-layout-sider {
+  height: 100vh;
+  overflow-y: auto;
+}
 </style>
+

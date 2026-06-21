@@ -32,14 +32,18 @@ const validation = useValidation({
   <c-card>
     <c-input-text v-model:value="rawJwt" label="JWT to decode" :validation="validation" placeholder="Put your token here..." rows="5" multiline raw-text autofocus mb-3 />
 
-    <n-table v-if="validation.isValid">
-      <tbody>
-        <template v-for="section of sections" :key="section.key">
-          <th colspan="2" class="table-header">
-            {{ section.title }}
-          </th>
+    <a-table v-if="validation.isValid" :pagination="false" :bordered="true" size="small">
+      <template v-for="section of sections" :key="section.key">
+        <thead>
+          <tr>
+            <th colspan="2" class="table-header" style="background-color: #fafafa; text-align: center; font-weight: bold;">
+              {{ section.title }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
           <tr v-for="{ claim, claimDescription, friendlyValue, value } in decodedJWT[section.key]" :key="claim + value">
-            <td class="claims" style="vertical-align: top;">
+            <td class="claims" style="vertical-align: top; width: 30%;">
               <span font-bold>
                 {{ claim }}
               </span>
@@ -54,9 +58,9 @@ const validation = useValidation({
               </span>
             </td>
           </tr>
-        </template>
-      </tbody>
-    </n-table>
+        </tbody>
+      </template>
+    </a-table>
   </c-card>
 </template>
 

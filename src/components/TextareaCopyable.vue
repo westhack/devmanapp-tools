@@ -25,6 +25,12 @@ const props = withDefaults(
     copyMessage: 'Copy to clipboard',
   },
 );
+// 注册一个空的 txt 语言模块
+hljs.registerLanguage('txt', () => ({
+  name: 'txt',
+  aliases: ['text'],
+  contains: []
+}));
 hljs.registerLanguage('sql', sqlHljs);
 hljs.registerLanguage('json', jsonHljs);
 hljs.registerLanguage('html', xmlHljs);
@@ -43,19 +49,17 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : copyMessage.
 <template>
   <div style="overflow-x: hidden; width: 100%">
     <c-card relative>
-      <n-scrollbar
-        x-scrollable
-        trigger="none"
-        :style="height ? `min-height: ${height - 40 /* card padding */ + 10 /* negative margin compensation */}px` : ''"
+      <div
+        class="scrollbar-content"
+        :style="height ? `min-height: ${height - 40}px; overflow-x: auto;` : 'overflow-x: auto;'"
       >
-        <n-config-provider :hljs="hljs">
-          <n-code :code="value" :language="language" :trim="false" data-test-id="area-content" />
-        </n-config-provider>
-      </n-scrollbar>
+        <pre v-if="value" class="hljs-container"><code class="hljs" v-html="hljs.highlight(value, { language: language }).value" /></pre>
+        <div v-else>&nbsp;</div>
+      </div>
       <div absolute right-10px top-10px>
         <c-tooltip v-if="value" :tooltip="tooltipText" position="left">
-          <c-button circle important:h-10 important:w-10 @click="copy()">
-            <n-icon size="22" :component="Copy" />
+          <c-button circle @click="copy()">
+            <component :is="Copy" style="width: 22px; height: 22px; vertical-align: middle;" />
           </c-button>
         </c-tooltip>
       </div>

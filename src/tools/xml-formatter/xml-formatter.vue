@@ -24,13 +24,13 @@ const rules: UseValidationRule<string>[] = [
 
 <template>
   <div important:flex-full important:flex-shrink-0 important:flex-grow-0>
-    <div flex justify-center>
-      <n-form-item label="Collapse content:" label-placement="left">
-        <n-switch v-model:value="collapseContent" />
-      </n-form-item>
-      <n-form-item label="Indent size:" label-placement="left" label-width="100" :show-feedback="false">
-        <n-input-number v-model:value="indentSize" min="0" max="10" w-100px />
-      </n-form-item>
+    <div flex justify-center gap-10>
+      <a-form-item label="Collapse content:">
+        <a-switch v-model:checked="collapseContent" />
+      </a-form-item>
+      <a-form-item label="Indent size:">
+        <a-input-number v-model:value="indentSize" :min="0" :max="10" style="width: 100px" />
+      </a-form-item>
     </div>
   </div>
 

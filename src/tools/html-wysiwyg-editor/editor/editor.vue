@@ -2,12 +2,12 @@
 import { tryOnBeforeUnmount, useVModel } from '@vueuse/core';
 import { Editor, EditorContent } from '@tiptap/vue-3';
 import StarterKit from '@tiptap/starter-kit';
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 import MenuBar from './menu-bar.vue';
 
 const props = defineProps<{ html: string }>();
 const emit = defineEmits(['update:html']);
-const themeVars = useThemeVars();
+const appTheme = useAppTheme();
 const html = useVModel(props, 'html', emit);
 
 const editor = new Editor({
@@ -25,7 +25,7 @@ tryOnBeforeUnmount(() => {
 <template>
   <c-card v-if="editor" important:p0>
     <MenuBar class="editor-header" :editor="editor" />
-    <n-divider style="margin-top: 0" />
+    <a-divider style="margin-top: 0" />
 
     <div px8 pb6>
       <EditorContent class="editor-content" :editor="editor" />
@@ -64,14 +64,14 @@ tryOnBeforeUnmount(() => {
   }
 
   code {
-    background-color: v-bind('themeVars.codeColor');
+    background-color: v-bind('appTheme.default.color');
     padding: 2px 4px;
     border-radius: 5px;
     font-size: 85%;
   }
 
   pre {
-    background: v-bind('themeVars.codeColor');
+    background: v-bind('appTheme.default.color');
     font-family: monospace;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
@@ -129,3 +129,4 @@ tryOnBeforeUnmount(() => {
   }
 }
 </style>
+

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { IconRefresh } from '@tabler/icons-vue';
 import { useTimestamp } from '@vueuse/core';
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 import { useQRCode } from '../qr-code-generator/useQRCode';
 import { base32toHex, buildKeyUri, generateSecret, generateTOTP, getCounterFromTime } from './otp.service';
 import TokenDisplay from './token-display.vue';
@@ -10,7 +11,7 @@ import { computedRefreshable } from '@/composable/computedRefreshable';
 
 const now = useTimestamp();
 const interval = computed(() => (now.value / 1000) % 30);
-const theme = useThemeVars();
+const appTheme = useAppTheme();
 const styleStore = useStyleStore();
 
 const secret = ref(generateSecret());
@@ -63,7 +64,7 @@ const secretValidationRules = [
       <template #suffix>
         <c-tooltip tooltip="Generate a new random secret">
           <c-button circle variant="text" size="small" @click="refreshSecret">
-            <icon-mdi-refresh />
+            <component :is="IconRefresh" style="width: 1.2em; height: 1.2em;" />
           </c-button>
         </c-tooltip>
       </template>
@@ -72,13 +73,13 @@ const secretValidationRules = [
     <div>
       <TokenDisplay :tokens="tokens" />
 
-      <n-progress :percentage="(100 * interval) / 30" :color="theme.primaryColor" :show-indicator="false" />
+      <a-progress :percent="(100 * interval) / 30" :stroke-color="appTheme.primary.color" :show-info="false" />
       <div style="text-align: center">
         Next in {{ String(Math.floor(30 - interval)).padStart(2, '0') }}s
       </div>
     </div>
     <div mt-4 flex flex-col items-center justify-center gap-3>
-      <n-image :src="qrcode" />
+      <a-image :src="qrcode" />
       <c-button :href="keyUri" target="_blank">
         Open Key URI in new tab
       </c-button>
@@ -126,10 +127,10 @@ const secretValidationRules = [
 </template>
 
 <style lang="less" scoped>
-.n-progress {
+.ant-progress {
   margin-top: 10px;
-  ::v-deep(.n-progress-graph-line-fill) {
-    transition-duration: 0.05s !important;
+  :deep(.ant-progress-bg) {
+    transition: all 0.05s linear !important;
   }
 }
 
@@ -140,3 +141,4 @@ const secretValidationRules = [
   }
 }
 </style>
+

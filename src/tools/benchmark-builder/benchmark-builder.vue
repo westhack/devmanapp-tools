@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus, Trash } from '@vicons/tabler';
+import { IconPlus, IconTrash } from '@tabler/icons-vue';
 import { useStorage } from '@vueuse/core';
 import _ from 'lodash';
 
@@ -79,8 +79,8 @@ function copyAsBulletList() {
 </script>
 
 <template>
-  <n-scrollbar style="flex: 1" x-scrollable>
-    <div mb-5 flex flex-1 flex-nowrap justify-center gap-12px>
+  <div style="flex: 1; overflow-x: auto; width: 100%;">
+    <div mb-5 flex flex-1 flex-nowrap justify-center gap-12px min-w-fit>
       <div v-for="(suite, index) of suites" :key="index">
         <c-card style="width: 294px">
           <c-input-text
@@ -91,28 +91,28 @@ function copyAsBulletList() {
             clearable
           />
 
-          <n-divider />
-          <n-form-item label="Suite values" :show-feedback="false">
+          <a-divider />
+          <a-form-item label="Suite values">
             <DynamicValues v-model:values="suite.data" />
-          </n-form-item>
+          </a-form-item>
         </c-card>
 
         <div flex justify-center>
           <c-button v-if="suites.length > 1" variant="text" @click="suites.splice(index, 1)">
-            <n-icon :component="Trash" depth="3" mr-2 size="18" />
+            <component :is="IconTrash" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; opacity: 0.7;" />
             Delete suite
           </c-button>
           <c-button
             variant="text"
             @click="suites.splice(index + 1, 0, { data: [0], title: `Suite ${suites.length + 1}` })"
           >
-            <n-icon :component="Plus" depth="3" mr-2 size="18" />
+            <component :is="IconPlus" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; opacity: 0.7;" />
             Add suite
           </c-button>
         </div>
       </div>
     </div>
-  </n-scrollbar>
+  </div>
 
   <div style="flex: 0 0 100%">
     <div style="max-width: 600px; margin: 0 auto">

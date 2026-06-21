@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useThemeVars } from 'naive-ui';
+import { useAppTheme } from '@/ui/theme/themes';
 import Memo from './git-memo.content.md';
 
-const themeVars = useThemeVars();
+const appTheme = useAppTheme();
 </script>
 
 <template>
@@ -15,8 +15,9 @@ const themeVars = useThemeVars();
 ::v-deep(pre) {
   margin: 0;
   padding: 15px 22px;
-  background-color: v-bind('themeVars.cardColor');
+  background-color: v-bind('appTheme.default.color');
   border-radius: 4px;
   overflow: auto;
 }
 </style>
+

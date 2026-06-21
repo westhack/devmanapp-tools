@@ -27,33 +27,33 @@ const { copy } = useCopy({ source: token, text: t('tools.token-generator.copied'
 <template>
   <div>
     <c-card>
-      <n-form label-placement="left" label-width="140">
-        <div flex justify-center>
+      <a-form :label-col="{ style: { width: '140px' } }" layout="horizontal">
+        <div flex justify-center gap-10>
           <div>
-            <n-form-item :label="t('tools.token-generator.uppercase')">
-              <n-switch v-model:value="withUppercase" />
-            </n-form-item>
+            <a-form-item :label="t('tools.token-generator.uppercase')">
+              <a-switch v-model:checked="withUppercase" />
+            </a-form-item>
 
-            <n-form-item :label="t('tools.token-generator.lowercase')">
-              <n-switch v-model:value="withLowercase" />
-            </n-form-item>
+            <a-form-item :label="t('tools.token-generator.lowercase')">
+              <a-switch v-model:checked="withLowercase" />
+            </a-form-item>
           </div>
 
           <div>
-            <n-form-item :label="t('tools.token-generator.numbers')">
-              <n-switch v-model:value="withNumbers" />
-            </n-form-item>
+            <a-form-item :label="t('tools.token-generator.numbers')">
+              <a-switch v-model:checked="withNumbers" />
+            </a-form-item>
 
-            <n-form-item :label="t('tools.token-generator.symbols')">
-              <n-switch v-model:value="withSymbols" />
-            </n-form-item>
+            <a-form-item :label="t('tools.token-generator.symbols')">
+              <a-switch v-model:checked="withSymbols" />
+            </a-form-item>
           </div>
         </div>
-      </n-form>
+      </a-form>
 
-      <n-form-item :label="`${t('tools.token-generator.length')} (${length})`" label-placement="left">
-        <n-slider v-model:value="length" :step="1" :min="1" :max="512" />
-      </n-form-item>
+      <a-form-item :label="`${t('tools.token-generator.length')} (${length})`" :label-col="{ style: { width: '140px' } }">
+        <a-slider v-model:value="length" :step="1" :min="1" :max="512" />
+      </a-form-item>
 
       <c-input-text
         v-model:value="token"

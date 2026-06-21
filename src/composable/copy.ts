@@ -1,6 +1,5 @@
 // eslint-disable-next-line no-restricted-imports
 import { useClipboard } from '@vueuse/core';
-import { useMessage } from 'naive-ui';
 import type { MaybeRefOrGetter } from 'vue';
 
 export function useCopy({ source, text = 'Copied to the clipboard', createToast = true }: { source?: MaybeRefOrGetter<string>; text?: string; createToast?: boolean } = {}) {
@@ -8,8 +7,6 @@ export function useCopy({ source, text = 'Copied to the clipboard', createToast 
     source,
     legacy: true,
   });
-
-  const message = useMessage();
 
   return {
     ...rest,
@@ -28,3 +25,4 @@ export function useCopy({ source, text = 'Copied to the clipboard', createToast 
     },
   };
 }
+

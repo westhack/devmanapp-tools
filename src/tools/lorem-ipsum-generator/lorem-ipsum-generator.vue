@@ -25,21 +25,23 @@ const { copy } = useCopy({ source: loremIpsumText, text: 'Lorem ipsum copied to 
 
 <template>
   <c-card>
-    <n-form-item label="Paragraphs" :show-feedback="false" label-width="200" label-placement="left">
-      <n-slider v-model:value="paragraphs" :step="1" :min="1" :max="20" />
-    </n-form-item>
-    <n-form-item label="Sentences per paragraph" :show-feedback="false" label-width="200" label-placement="left">
-      <n-slider v-model:value="sentences" range :step="1" :min="1" :max="50" />
-    </n-form-item>
-    <n-form-item label="Words per sentence" :show-feedback="false" label-width="200" label-placement="left">
-      <n-slider v-model:value="words" range :step="1" :min="1" :max="50" />
-    </n-form-item>
-    <n-form-item label="Start with lorem ipsum ?" :show-feedback="false" label-width="200" label-placement="left">
-      <n-switch v-model:value="startWithLoremIpsum" />
-    </n-form-item>
-    <n-form-item label="As html ?" :show-feedback="false" label-width="200" label-placement="left">
-      <n-switch v-model:value="asHTML" />
-    </n-form-item>
+    <a-form :label-col="{ style: { width: '200px' } }">
+      <a-form-item label="Paragraphs">
+        <a-slider v-model:value="paragraphs" :step="1" :min="1" :max="20" />
+      </a-form-item>
+      <a-form-item label="Sentences per paragraph">
+        <a-slider v-model:value="sentences" range :step="1" :min="1" :max="50" />
+      </a-form-item>
+      <a-form-item label="Words per sentence">
+        <a-slider v-model:value="words" range :step="1" :min="1" :max="50" />
+      </a-form-item>
+      <a-form-item label="Start with lorem ipsum ?">
+        <a-switch v-model:checked="startWithLoremIpsum" />
+      </a-form-item>
+      <a-form-item label="As html ?">
+        <a-switch v-model:checked="asHTML" />
+      </a-form-item>
+    </a-form>
 
     <c-input-text :value="loremIpsumText" multiline placeholder="Your lorem ipsum..." readonly mt-5 rows="5" />
 

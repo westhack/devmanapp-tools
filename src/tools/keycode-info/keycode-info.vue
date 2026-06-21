@@ -63,11 +63,9 @@ const fields = computed(() => {
       </span>
     </c-card>
 
-    <n-input-group v-for="({ label, value, placeholder }, i) of fields" :key="i" style="margin-bottom: 5px">
-      <n-input-group-label style="flex: 0 0 150px">
-        {{ label }}
-      </n-input-group-label>
-      <InputCopyable :value="value" readonly :placeholder="placeholder" />
-    </n-input-group>
+    <a-input-group v-for="({ label, value, placeholder }, i) of fields" :key="i" compact style="margin-bottom: 5px; display: flex;">
+      <a-input :value="label" readonly style="flex: 0 0 150px; text-align: right; background-color: #f5f5f5;" />
+      <InputCopyable :value="value" readonly :placeholder="placeholder" style="flex: 1" />
+    </a-input-group>
   </div>
 </template>

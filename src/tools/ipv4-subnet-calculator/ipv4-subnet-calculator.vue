@@ -93,30 +93,23 @@ function switchToBlock({ count = 1 }: { count?: number }) {
     />
 
     <div v-if="networkInfo">
-      <n-table>
-        <tbody>
-          <tr v-for="{ getValue, label, undefinedFallback } in sections" :key="label">
-            <td font-bold>
-              {{ label }}
-            </td>
-            <td>
-              <SpanCopyable v-if="getValue(networkInfo)" :value="getValue(networkInfo)" />
-              <span v-else op-70>
-                {{ undefinedFallback }}
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </n-table>
+      <a-descriptions bordered :column="1" size="small" :label-style="{ fontWeight: 'bold', width: '200px' }">
+        <a-descriptions-item v-for="{ getValue, label, undefinedFallback } in sections" :key="label" :label="label">
+          <SpanCopyable v-if="getValue(networkInfo)" :value="getValue(networkInfo)" />
+          <span v-else op-70>
+            {{ undefinedFallback }}
+          </span>
+        </a-descriptions-item>
+      </a-descriptions>
 
       <div mt-3 flex items-center justify-between>
         <c-button @click="switchToBlock({ count: -1 })">
-          <n-icon :component="ArrowLeft" />
+          <component :is="ArrowLeft" style="width: 1.2em; height: 1.2em; vertical-align: middle; margin-right: 4px;" />
           Previous block
         </c-button>
         <c-button @click="switchToBlock({ count: 1 })">
           Next block
-          <n-icon :component="ArrowRight" />
+          <component :is="ArrowRight" style="width: 1.2em; height: 1.2em; vertical-align: middle; margin-left: 4px;" />
         </c-button>
       </div>
     </div>

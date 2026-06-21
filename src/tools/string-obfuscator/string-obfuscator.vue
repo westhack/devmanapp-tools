@@ -18,19 +18,19 @@ const { copy } = useCopy({ source: obfuscatedString });
     <div mt-4 flex gap-10px>
       <div>
         <div>Keep first:</div>
-        <n-input-number v-model:value="keepFirst" min="0" />
+        <a-input-number v-model:value="keepFirst" :min="0" />
       </div>
 
       <div>
         <div>Keep last:</div>
-        <n-input-number v-model:value="keepLast" min="0" />
+        <a-input-number v-model:value="keepLast" :min="0" />
       </div>
 
       <div>
         <div mb-5px>
           Keep&nbsp;spaces:
         </div>
-        <n-switch v-model:value="keepSpace" />
+        <a-switch v-model:checked="keepSpace" />
       </div>
     </div>
 

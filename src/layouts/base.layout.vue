@@ -1,10 +1,8 @@
 <script lang="ts" setup>
-import { NIcon, useThemeVars } from 'naive-ui';
-
-import { RouterLink } from 'vue-router';
-import { Heart, Home2, Menu2 } from '@vicons/tabler';
+import { IconHeart, IconHome, IconMenu2, IconPaint } from '@tabler/icons-vue';
 
 import { storeToRefs } from 'pinia';
+import { useAppTheme } from '@/ui/theme/themes';
 import HeroGradient from '../assets/hero-gradient.svg?component';
 import MenuLayout from '../components/MenuLayout.vue';
 import NavbarButtons from '../components/NavbarButtons.vue';
@@ -15,8 +13,8 @@ import { useToolStore } from '@/tools/tools.store';
 import { useTracker } from '@/modules/tracker/tracker.services';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
-const themeVars = useThemeVars();
 const styleStore = useStyleStore();
+const appTheme = useAppTheme();
 const version = config.app.version;
 const commitSha = config.app.lastCommitSha.slice(0, 7);
 
@@ -36,14 +34,16 @@ const tools = computed<ToolCategory[]>(() => [
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
     <template #sider>
       <RouterLink to="/" class="hero-wrapper">
-        <HeroGradient class="gradient" />
-        <div class="text-wrapper">
-          <div class="title">
-            IT - TOOLS
-          </div>
-          <div class="divider" />
-          <div class="subtitle">
-            {{ $t('home.subtitle') }}
+        <div v-if="!styleStore.isMenuCollapsed">
+          <HeroGradient class="gradient"/>
+          <div class="text-wrapper">
+            <div class="title">
+              IT - TOOLS
+            </div>
+            <div class="divider" />
+            <div class="subtitle">
+              {{ $t('home.subtitle') }}
+            </div>
           </div>
         </div>
       </RouterLink>
@@ -97,18 +97,18 @@ const tools = computed<ToolCategory[]>(() => [
           :aria-label="$t('home.toggleMenu')"
           @click="styleStore.isMenuCollapsed = !styleStore.isMenuCollapsed"
         >
-          <NIcon size="25" :component="Menu2" />
+          <component :is="IconMenu2" style="width: 25px; height: 25px;" />
         </c-button>
 
         <c-tooltip :tooltip="$t('home.home')" position="bottom">
           <c-button to="/" circle variant="text" :aria-label="$t('home.home')">
-            <NIcon size="25" :component="Home2" />
+            <component :is="IconHome" style="width: 25px; height: 25px;" />
           </c-button>
         </c-tooltip>
 
         <c-tooltip :tooltip="$t('home.uiLib')" position="bottom">
           <c-button v-if="config.app.env === 'development'" to="/c-lib" circle variant="text" :aria-label="$t('home.uiLib')">
-            <icon-mdi:brush-variant text-20px />
+            <component :is="IconPaint" style="width: 20px; height: 20px;" />
           </c-button>
         </c-tooltip>
 
@@ -131,7 +131,7 @@ const tools = computed<ToolCategory[]>(() => [
             @click="() => tracker.trackEvent({ eventName: 'Support button clicked' })"
           >
             {{ $t('home.buyMeACoffee') }}
-            <NIcon v-if="!styleStore.isSmallScreen" :component="Heart" ml-2 />
+            <component :is="IconHeart" v-if="!styleStore.isSmallScreen" ml-2 style="width: 1.2em; height: 1.2em;" />
           </c-button>
         </c-tooltip>
       </div>
@@ -181,9 +181,10 @@ const tools = computed<ToolCategory[]>(() => [
   position: absolute;
   display: block;
   left: 0;
-  width: 100%;
-  z-index: 10;
+  //width: 100%;
+  z-index: 100;
   overflow: hidden;
+  width: 240px;
 
   .gradient {
     margin-top: -65px;
@@ -192,10 +193,11 @@ const tools = computed<ToolCategory[]>(() => [
   .text-wrapper {
     position: absolute;
     left: 0;
-    width: 100%;
+    //width: 100%;
     text-align: center;
     top: 16px;
     color: #fff;
+    width: 240px;
 
     .title {
       font-size: 25px;
@@ -206,7 +208,7 @@ const tools = computed<ToolCategory[]>(() => [
       width: 50px;
       height: 2px;
       border-radius: 4px;
-      background-color: v-bind('themeVars.primaryColor');
+      background-color: v-bind('appTheme.primary.color');
       margin: 0 auto 5px;
     }
 
@@ -216,3 +218,4 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 </style>
+

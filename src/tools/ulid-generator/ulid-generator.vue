@@ -25,7 +25,7 @@ const { copy } = useCopy({ source: ulids, text: 'ULIDs copied to the clipboard' 
   <div flex flex-col justify-center gap-2>
     <div flex items-center>
       <label w-75px> Quantity:</label>
-      <n-input-number v-model:value="amount" min="1" max="100" flex-1 />
+      <a-input-number v-model:value="amount" :min="1" :max="100" style="flex: 1" />
     </div>
 
     <c-buttons-select v-model:value="format" :options="formats" label="Format: " label-width="75px" />

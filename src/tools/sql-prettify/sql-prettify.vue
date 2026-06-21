@@ -61,7 +61,7 @@ const prettySQL = computed(() => formatSQL(rawSQL.value, config));
     </div>
   </div>
 
-  <n-form-item label="Your SQL query">
+  <a-form-item label="Your SQL query">
     <c-input-text
       ref="inputElement"
       v-model:value="rawSQL"
@@ -74,10 +74,10 @@ const prettySQL = computed(() => formatSQL(rawSQL.value, config));
       spellcheck="false"
       monospace
     />
-  </n-form-item>
-  <n-form-item label="Prettify version of your query">
+  </a-form-item>
+  <a-form-item label="Prettify version of your query">
     <TextareaCopyable :value="prettySQL" language="sql" :follow-height-of="inputElement" />
-  </n-form-item>
+  </a-form-item>
 </template>
 
 <style lang="less" scoped>

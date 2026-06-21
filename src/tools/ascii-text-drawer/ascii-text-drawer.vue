@@ -51,10 +51,10 @@ const fonts = ['1Row', '3-D', '3D Diagonal', '3D-ASCII', '3x5', '4Max', '5 Line 
       rows="4"
     />
 
-    <n-divider />
+    <a-divider />
 
-    <n-grid cols="4" x-gap="12" w-full>
-      <n-gi span="2">
+    <a-row :gutter="[12, 12]">
+      <a-col :span="12">
         <c-select
           v-model:value="font"
           label-position="top"
@@ -63,18 +63,18 @@ const fonts = ['1Row', '3-D', '3D Diagonal', '3D-ASCII', '3x5', '4Max', '5 Line 
           searchable="true"
           placeholder="Select font to use"
         />
-      </n-gi>
-      <n-gi span="2">
-        <n-form-item label="Width:" label-placement="top" label-width="100" :show-feedback="false">
-          <n-input-number v-model:value="width" min="0" max="10000" w-full placeholder="Width of the text" />
-        </n-form-item>
-      </n-gi>
-    </n-grid>
+      </a-col>
+      <a-col :span="12">
+        <a-form-item label="Width:" layout="vertical">
+          <a-input-number v-model:value="width" :min="0" :max="10000" style="width: 100%" placeholder="Width of the text" />
+        </a-form-item>
+      </a-col>
+    </a-row>
 
-    <n-divider />
+    <a-divider />
 
     <div v-if="processing" flex items-center justify-center>
-      <n-spin size="medium" />
+      <a-spin size="default" />
       <span class="ml-2">Loading font...</span>
     </div>
 
@@ -82,12 +82,12 @@ const fonts = ['1Row', '3-D', '3D Diagonal', '3D-ASCII', '3x5', '4Max', '5 Line 
       Current settings resulted in error.
     </c-alert>
 
-    <n-form-item v-if="!processing && !errored" label="Ascii Art text:">
+    <a-form-item v-if="!processing && !errored" label="Ascii Art text:">
       <TextareaCopyable
         :value="output"
         mb-1 mt-1
         copy-placement="outside"
       />
-    </n-form-item>
+    </a-form-item>
   </c-card>
 </template>

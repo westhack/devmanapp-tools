@@ -123,20 +123,20 @@ const cronValidationRules = [
       {{ cronString }}
     </div>
 
-    <n-divider />
+    <a-divider />
 
     <div flex justify-center>
-      <n-form :show-feedback="false" label-width="170" label-placement="left">
-        <n-form-item label="Verbose">
-          <n-switch v-model:value="cronstrueConfig.verbose" />
-        </n-form-item>
-        <n-form-item label="Use 24 hour time format">
-          <n-switch v-model:value="cronstrueConfig.use24HourTimeFormat" />
-        </n-form-item>
-        <n-form-item label="Days start at 0">
-          <n-switch v-model:value="cronstrueConfig.dayOfWeekStartIndexZero" />
-        </n-form-item>
-      </n-form>
+      <a-form :label-col="{ style: { width: '200px' } }" layout="horizontal">
+        <a-form-item label="Verbose">
+          <a-switch v-model:checked="cronstrueConfig.verbose" />
+        </a-form-item>
+        <a-form-item label="Use 24 hour time format">
+          <a-switch v-model:checked="cronstrueConfig.use24HourTimeFormat" />
+        </a-form-item>
+        <a-form-item label="Days start at 0">
+          <a-switch v-model:checked="cronstrueConfig.dayOfWeekStartIndexZero" />
+        </a-form-item>
+      </a-form>
     </div>
   </c-card>
   <c-card>

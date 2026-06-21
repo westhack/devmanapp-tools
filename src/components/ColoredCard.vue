@@ -7,15 +7,15 @@ const { icon, title } = toRefs(props);
 
 <template>
   <c-card class="colored-card">
-    <n-icon class="icon" size="40" :component="icon" />
-    <n-h3 class="title">
-      <n-ellipsis>{{ title }}</n-ellipsis>
-    </n-h3>
+    <component :is="icon" class="icon" style="width: 40px; height: 40px; vertical-align: middle;" />
+    <h3 class="title">
+      <a-typography-text style="color: inherit;" ellipsis :content="title" />
+    </h3>
 
     <div class="description">
-      <n-ellipsis :line-clamp="2" :tooltip="false">
+      <div class="line-clamp-2">
         <slot />
-      </n-ellipsis>
+      </div>
     </div>
   </c-card>
 </template>

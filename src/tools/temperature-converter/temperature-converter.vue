@@ -101,20 +101,21 @@ update('kelvin');
 
 <template>
   <div>
-    <n-input-group v-for="[key, { title, unit }] in Object.entries(units)" :key="key" mb-3 w-full>
-      <n-input-group-label style="width: 100px">
+    <div v-for="[key, { title, unit }] in Object.entries(units)" :key="key" mb-3 flex flex-nowrap items-center>
+      <div style="width: 100px; text-align: right; padding-right: 12px; font-size: 13px; opacity: 0.8;">
         {{ title }}
-      </n-input-group-label>
+      </div>
 
-      <n-input-number
+      <a-input-number
         v-model:value="units[key].ref"
         style="flex: 1"
-        @update:value="() => update(key as TemperatureScale)"
+        @change="() => update(key as TemperatureScale)"
       />
 
-      <n-input-group-label style="width: 50px">
+      <div style="width: 50px; text-align: left; padding-left: 12px; font-size: 13px; opacity: 0.8;">
         {{ unit }}
-      </n-input-group-label>
-    </n-input-group>
+      </div>
+    </div>
   </div>
 </template>
+

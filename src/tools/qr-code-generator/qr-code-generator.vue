@@ -25,8 +25,8 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
 
 <template>
   <c-card>
-    <n-grid x-gap="12" y-gap="12" cols="1 600:3">
-      <n-gi span="2">
+    <div grid grid-cols-1 gap-4 lg:grid-cols-3>
+      <div lg:col-span-2>
         <c-input-text
           v-model:value="text"
           label-position="left"
@@ -39,13 +39,13 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
           placeholder="Your link or text..."
           mb-6
         />
-        <n-form label-width="130" label-placement="left">
-          <n-form-item label="Foreground color:">
-            <n-color-picker v-model:value="foreground" :modes="['hex']" />
-          </n-form-item>
-          <n-form-item label="Background color:">
-            <n-color-picker v-model:value="background" :modes="['hex']" />
-          </n-form-item>
+        <a-form :label-col="{ style: { width: '130px' } }">
+          <a-form-item label="Foreground color:">
+            <a-input v-model:value="foreground" type="color" style="width: 100px; padding: 0; border: none; height: 32px;" />
+          </a-form-item>
+          <a-form-item label="Background color:">
+            <a-input v-model:value="background" type="color" style="width: 100px; padding: 0; border: none; height: 32px;" />
+          </a-form-item>
           <c-select
             v-model:value="errorCorrectionLevel"
             label="Error resistance:"
@@ -54,16 +54,17 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
             label-align="right"
             :options="errorCorrectionLevels.map((value) => ({ label: value, value }))"
           />
-        </n-form>
-      </n-gi>
-      <n-gi>
+        </a-form>
+      </div>
+      <div>
         <div flex flex-col items-center gap-3>
-          <n-image :src="qrcode" width="200" />
+          <a-image :src="qrcode" width="200" />
           <c-button @click="download">
             Download qr-code
           </c-button>
         </div>
-      </n-gi>
-    </n-grid>
+      </div>
+    </div>
   </c-card>
 </template>
+

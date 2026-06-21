@@ -11,20 +11,20 @@ const { userAgentInfo, sections } = toRefs(props);
 
 <template>
   <div>
-    <n-grid :x-gap="12" :y-gap="8" cols="1 s:2" responsive="screen">
-      <n-gi v-for="{ heading, icon, content } in sections" :key="heading">
+    <a-row :gutter="[12, 8]">
+      <a-col v-for="{ heading, icon, content } in sections" :key="heading" :xs="24" :sm="12">
         <c-card h-full>
           <div flex items-center gap-3>
-            <n-icon size="30" :component="icon" :depth="3" />
+            <component :is="icon" :size="30" :style="{ opacity: 0.8 }" />
             <span text-lg>{{ heading }}</span>
           </div>
 
           <div mt-5 flex gap-2>
             <span v-for="{ label, getValue } in content" :key="label">
               <c-tooltip v-if="getValue(userAgentInfo)" :tooltip="label">
-                <n-tag type="success" size="large" round :bordered="false">
+                <a-tag color="success" size="large" round>
                   {{ getValue(userAgentInfo) }}
-                </n-tag>
+                </a-tag>
               </c-tooltip>
             </span>
           </div>
@@ -34,7 +34,7 @@ const { userAgentInfo, sections } = toRefs(props);
             </span>
           </div>
         </c-card>
-      </n-gi>
-    </n-grid>
+      </a-col>
+    </a-row>
   </div>
 </template>

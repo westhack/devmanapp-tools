@@ -41,7 +41,7 @@ const { download } = useDownloadFileFromBase64({ source: dockerComposeBase64, fi
       rows="3"
     />
 
-    <n-divider />
+    <a-divider />
 
     <TextareaCopyable :value="dockerCompose" language="yaml" />
 
@@ -52,37 +52,44 @@ const { download } = useDownloadFileFromBase64({ source: dockerComposeBase64, fi
     </div>
 
     <div v-if="notComposable.length > 0">
-      <n-alert title="This options are not translatable to docker-compose" type="info" mt-5>
-        <ul>
-          <li v-for="(message, index) of notComposable" :key="index">
-            {{ message }}
-          </li>
-        </ul>
-      </n-alert>
+      <a-alert message="This options are not translatable to docker-compose" type="info" show-icon mt-5>
+        <template #description>
+          <ul>
+            <li v-for="(message, index) of notComposable" :key="index">
+              {{ message }}
+            </li>
+          </ul>
+        </template>
+      </a-alert>
     </div>
 
     <div v-if="notImplemented.length > 0">
-      <n-alert
-        title="This options are not yet implemented and therefore haven't been translated to docker-compose"
+      <a-alert
+        message="This options are not yet implemented and therefore haven't been translated to docker-compose"
         type="warning"
+        show-icon
         mt-5
       >
-        <ul>
-          <li v-for="(message, index) of notImplemented" :key="index">
-            {{ message }}
-          </li>
-        </ul>
-      </n-alert>
+        <template #description>
+          <ul>
+            <li v-for="(message, index) of notImplemented" :key="index">
+              {{ message }}
+            </li>
+          </ul>
+        </template>
+      </a-alert>
     </div>
 
     <div v-if="errors.length > 0">
-      <n-alert title="The following errors occured" type="error" mt-5>
-        <ul>
-          <li v-for="(message, index) of errors" :key="index">
-            {{ message }}
-          </li>
-        </ul>
-      </n-alert>
+      <a-alert message="The following errors occured" type="error" show-icon mt-5>
+        <template #description>
+          <ul>
+            <li v-for="(message, index) of errors" :key="index">
+              {{ message }}
+            </li>
+          </ul>
+        </template>
+      </a-alert>
     </div>
   </div>
 </template>

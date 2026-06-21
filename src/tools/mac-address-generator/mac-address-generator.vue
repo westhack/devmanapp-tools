@@ -55,7 +55,7 @@ const { copy } = useCopy({ source: macAddresses, text: 'MAC addresses copied to 
   <div flex flex-col justify-center gap-2>
     <div flex items-center>
       <label w-150px pr-12px text-right> Quantity:</label>
-      <n-input-number v-model:value="amount" min="1" max="100" flex-1 />
+      <a-input-number v-model:value="amount" :min="1" :max="100" flex-1 />
     </div>
 
     <c-input-text

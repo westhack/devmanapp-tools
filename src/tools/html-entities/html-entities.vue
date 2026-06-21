@@ -14,7 +14,7 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
 
 <template>
   <c-card title="Escape html entities">
-    <n-form-item label="Your string :">
+    <a-form-item label="Your string :">
       <c-input-text
         v-model:value="escapeInput"
         multiline
@@ -23,9 +23,9 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
         autosize
         raw-text
       />
-    </n-form-item>
+    </a-form-item>
 
-    <n-form-item label="Your string escaped :">
+    <a-form-item label="Your string escaped :">
       <c-input-text
         multiline
         readonly
@@ -34,7 +34,7 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
         rows="3"
         autosize
       />
-    </n-form-item>
+    </a-form-item>
 
     <div flex justify-center>
       <c-button @click="copyEscaped()">
@@ -43,7 +43,7 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
     </div>
   </c-card>
   <c-card title="Unescape html entities">
-    <n-form-item label="Your escaped string :">
+    <a-form-item label="Your escaped string :">
       <c-input-text
         v-model:value="unescapeInput"
         multiline
@@ -52,9 +52,9 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
         autosize
         raw-text
       />
-    </n-form-item>
+    </a-form-item>
 
-    <n-form-item label="Your string unescaped :">
+    <a-form-item label="Your string unescaped :">
       <c-input-text
         :value="unescapeOutput"
         multiline
@@ -63,7 +63,7 @@ const { copy: copyUnescaped } = useCopy({ source: unescapeOutput });
         rows="3"
         autosize
       />
-    </n-form-item>
+    </a-form-item>
 
     <div flex justify-center>
       <c-button @click="copyUnescaped()">

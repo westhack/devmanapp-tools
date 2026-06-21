@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { IconChevronRight } from '@tabler/icons-vue';
 import { useStorage } from '@vueuse/core';
-import { useThemeVars } from 'naive-ui';
 import { RouterLink, useRoute } from 'vue-router';
+import { useAppTheme } from '@/ui/theme/themes';
 import MenuIconItem from './MenuIconItem.vue';
 import type { Tool, ToolCategory } from '@/tools/tools.types';
 
@@ -37,18 +38,19 @@ const menuOptions = computed(() =>
       label: makeLabel(tool),
       icon: makeIcon(tool),
       key: tool.path,
+      title: tool.name,
     })),
   })),
 );
 
-const themeVars = useThemeVars();
+const theme = useAppTheme();
 </script>
 
 <template>
   <div v-for="{ name, tools, isCollapsed } of menuOptions" :key="name">
     <div ml-6px mt-12px flex cursor-pointer items-center op-60 @click="toggleCategoryCollapse({ name })">
       <span :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-50 transition-transform>
-        <icon-mdi-chevron-right />
+        <component :is="IconChevronRight" style="width: 16px; height: 16px;" />
       </span>
 
       <span ml-8px text-13px>
@@ -56,21 +58,24 @@ const themeVars = useThemeVars();
       </span>
     </div>
 
-    <n-collapse-transition :show="!isCollapsed">
-      <div class="menu-wrapper">
-        <div class="toggle-bar" @click="toggleCategoryCollapse({ name })" />
+    <div v-show="!isCollapsed" class="menu-wrapper">
+      <div class="toggle-bar" @click="toggleCategoryCollapse({ name })" />
 
-        <n-menu
-          class="menu"
-          :value="route.path"
-          :collapsed-width="64"
-          :collapsed-icon-size="22"
-          :options="tools"
-          :indent="8"
-          :default-expand-all="true"
-        />
-      </div>
-    </n-collapse-transition>
+      <a-menu
+        class="menu"
+        :selected-keys="[route.path]"
+        mode="inline"
+        :inline-indent="8"
+        theme="light"
+      >
+        <a-menu-item v-for="tool in tools" :key="tool.key">
+          <template #icon>
+            <component :is="tool.icon" />
+          </template>
+          <component :is="tool.label" />
+        </a-menu-item>
+      </a-menu>
+    </div>
   </div>
 </template>
 
@@ -78,13 +83,17 @@ const themeVars = useThemeVars();
 .menu-wrapper {
   display: flex;
   flex-direction: row;
+
   .menu {
     flex: 1;
     margin-bottom: 5px;
+    background: transparent;
+    border-inline-end: none !important;
 
-    ::v-deep(.n-menu-item-content::before) {
-      left: 0;
-      right: 13px;
+    :deep(.ant-menu-item) {
+      height: 32px;
+      line-height: 32px;
+      margin-block: 2px;
     }
   }
 
@@ -99,7 +108,7 @@ const themeVars = useThemeVars();
       width: 2px;
       height: 100%;
       content: ' ';
-      background-color: v-bind('themeVars.textColor3');
+      background-color: v-bind('theme.text.mutedColor');
       border-radius: 2px;
       position: absolute;
       top: 0;
@@ -112,3 +121,4 @@ const themeVars = useThemeVars();
   }
 }
 </style>
+

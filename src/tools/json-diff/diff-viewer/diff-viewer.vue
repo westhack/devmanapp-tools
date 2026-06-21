@@ -20,9 +20,9 @@ const showResults = computed(() => !_.isUndefined(leftJson.value) && !_.isUndefi
 <template>
   <div v-if="showResults">
     <div flex justify-center>
-      <n-form-item label="Only show differences" label-placement="left">
-        <n-switch v-model:value="onlyShowDifferences" />
-      </n-form-item>
+      <a-form-item label="Only show differences">
+        <a-switch v-model:checked="onlyShowDifferences" />
+      </a-form-item>
     </div>
 
     <c-card data-test-id="diff-result">

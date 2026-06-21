@@ -26,20 +26,20 @@ const rawJsonValidation = useValidation({
 
 <template>
   <div style="flex: 0 0 100%">
-    <div style="margin: 0 auto; max-width: 600px" flex justify-center gap-3>
-      <n-form-item label="Sort keys :" label-placement="left" label-width="100">
-        <n-switch v-model:value="sortKeys" />
-      </n-form-item>
-      <n-form-item label="Indent size :" label-placement="left" label-width="100" :show-feedback="false">
-        <n-input-number v-model:value="indentSize" min="0" max="10" style="width: 100px" />
-      </n-form-item>
+    <div style="margin: 0 auto; max-width: 600px" flex justify-center gap-10>
+      <a-form-item label="Sort keys :">
+        <a-switch v-model:checked="sortKeys" />
+      </a-form-item>
+      <a-form-item label="Indent size :">
+        <a-input-number v-model:value="indentSize" :min="0" :max="10" style="width: 100px" />
+      </a-form-item>
     </div>
   </div>
 
-  <n-form-item
+  <a-form-item
     label="Your raw JSON"
-    :feedback="rawJsonValidation.message"
-    :validation-status="rawJsonValidation.status"
+    :help="rawJsonValidation.message"
+    :validate-status="rawJsonValidation.status === 'error' ? 'error' : ''"
   >
     <c-input-text
       ref="inputElement"
@@ -53,10 +53,10 @@ const rawJsonValidation = useValidation({
       spellcheck="false"
       monospace
     />
-  </n-form-item>
-  <n-form-item label="Prettified version of your JSON">
+  </a-form-item>
+  <a-form-item label="Prettified version of your JSON">
     <TextareaCopyable :value="cleanJson" language="json" :follow-height-of="inputElement" />
-  </n-form-item>
+  </a-form-item>
 </template>
 
 <style lang="less" scoped>

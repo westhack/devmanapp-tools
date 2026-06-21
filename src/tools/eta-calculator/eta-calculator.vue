@@ -1,26 +1,33 @@
 <script setup lang="ts">
-// Duplicate issue with sub directory
-
+import { computed, ref } from 'vue';
 import { addMilliseconds, formatRelative } from 'date-fns';
-
 import { enGB } from 'date-fns/locale';
-
+// 1. 引入 dayjs
+import dayjs, { Dayjs } from 'dayjs';
 import { formatMsDuration } from './eta-calculator.service';
 
 const unitCount = ref(3 * 62);
 const unitPerTimeSpan = ref(3);
 const timeSpan = ref(5);
 const timeSpanUnitMultiplier = ref(60000);
-const startedAt = ref(Date.now());
+
+// 2. 将初始值改为 dayjs 对象（给 a-date-picker 使用）
+const startedAt = ref<Dayjs>(dayjs());
 
 const durationMs = computed(() => {
   const timeSpanMs = timeSpan.value * timeSpanUnitMultiplier.value;
-
   return unitCount.value / (unitPerTimeSpan.value / timeSpanMs);
 });
-const endAt = computed(() =>
-  formatRelative(addMilliseconds(startedAt.value, durationMs.value), Date.now(), { locale: enGB }),
-);
+
+const endAt = computed(() => {
+  // 3. 传给 date-fns 时，用 startedAt.value.toDate() 转回原生 Date 对象
+  // 4. 同时把第二个参数 Date.now() 改为原生 new Date()，避免 date-fns 报错
+  return formatRelative(
+    addMilliseconds(startedAt.value.toDate(), durationMs.value),
+    new Date(),
+    { locale: enGB }
+  );
+});
 </script>
 
 <template>
@@ -29,22 +36,22 @@ const endAt = computed(() =>
       With a concrete example, if you wash 5 plates in 3 minutes and you have 500 plates to wash, it will take you 5
       hours to wash them all.
     </div>
-    <n-divider />
+    <a-divider />
     <div flex gap-2>
-      <n-form-item label="Amount of element to consume" flex-1>
-        <n-input-number v-model:value="unitCount" :min="1" />
-      </n-form-item>
-      <n-form-item label="The consumption started at" flex-1>
-        <n-date-picker v-model:value="startedAt" type="datetime" />
-      </n-form-item>
+      <a-form-item label="Amount of element to consume" flex-1>
+        <a-input-number v-model:value="unitCount" :min="1" style="width: 100%" />
+      </a-form-item>
+      <a-form-item label="The consumption started at" flex-1>
+        <a-date-picker v-model:value="startedAt" show-time type="datetime" style="width: 100%" />
+      </a-form-item>
     </div>
 
     <p>Amount of unit consumed by time span</p>
     <div flex flex-col items-baseline gap-y-2 md:flex-row>
-      <n-input-number v-model:value="unitPerTimeSpan" :min="1" />
+      <a-input-number v-model:value="unitPerTimeSpan" :min="1" style="width: 100%; max-width: 200px;" />
       <div flex items-baseline gap-2>
         <span ml-2>in</span>
-        <n-input-number v-model:value="timeSpan" min-w-130px :min="1" />
+        <a-input-number v-model:value="timeSpan" style="min-width: 130px; width: 100%;" :min="1" />
         <c-select
           v-model:value="timeSpanUnitMultiplier"
           min-w-130px
@@ -59,16 +66,12 @@ const endAt = computed(() =>
       </div>
     </div>
 
-    <n-divider />
+    <a-divider />
     <c-card mb-2>
-      <n-statistic label="Total duration">
-        {{ formatMsDuration(durationMs) }}
-      </n-statistic>
+      <a-statistic title="Total duration" :value="formatMsDuration(durationMs)" />
     </c-card>
     <c-card>
-      <n-statistic label="It will end ">
-        {{ endAt }}
-      </n-statistic>
+      <a-statistic title="It will end " :value="endAt" />
     </c-card>
   </div>
 </template>

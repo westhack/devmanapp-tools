@@ -39,7 +39,7 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
     <c-card>
       <c-input-text v-model:value="clearText" multiline raw-text placeholder="Your string to hash..." rows="3" autosize autofocus label="Your text to hash:" />
 
-      <n-divider />
+      <a-divider />
 
       <c-select
         v-model:value="encoding"
@@ -66,12 +66,10 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
       />
 
       <div v-for="algo in algoNames" :key="algo" style="margin: 5px 0">
-        <n-input-group>
-          <n-input-group-label style="flex: 0 0 120px">
-            {{ algo }}
-          </n-input-group-label>
-          <InputCopyable :value="hashText(algo, clearText)" readonly />
-        </n-input-group>
+        <a-input-group compact style="display: flex;">
+          <a-input :value="algo" readonly style="flex: 0 0 120px; text-align: right; background-color: #f5f5f5;" />
+          <InputCopyable :value="hashText(algo, clearText)" readonly style="flex: 1" />
+        </a-input-group>
       </div>
     </c-card>
   </div>

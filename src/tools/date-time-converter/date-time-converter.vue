@@ -170,7 +170,7 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
       />
     </div>
 
-    <n-divider />
+    <a-divider />
 
     <input-copyable
       v-for="{ name, fromDate } in formats"

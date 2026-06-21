@@ -23,10 +23,10 @@ const outputDecodedUrl = computed(() => {
       label="Your input Outlook SafeLink Url:"
     />
 
-    <n-divider />
+    <a-divider />
 
-    <n-form-item label="Output decoded URL:">
+    <a-form-item label="Output decoded URL:">
       <TextareaCopyable :value="outputDecodedUrl" :word-wrap="true" />
-    </n-form-item>
+    </a-form-item>
   </div>
 </template>

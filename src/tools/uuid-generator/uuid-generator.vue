@@ -51,7 +51,7 @@ const { copy } = useCopy({ source: uuids, text: 'UUIDs copied to the clipboard' 
 
     <div mb-2 flex items-center>
       <span w-100px>Quantity </span>
-      <n-input-number v-model:value="count" flex-1 :min="1" :max="50" placeholder="UUID quantity" />
+      <a-input-number v-model:value="count" style="flex: 1" :min="1" :max="50" placeholder="UUID quantity" />
     </div>
 
     <div v-if="version === 'v3' || version === 'v5'">

@@ -20,9 +20,9 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? extensionToMimeT
 
 <template>
   <c-card>
-    <n-h2 style="margin-bottom: 0">
+    <h2 style="margin-bottom: 0; font-size: 20px; font-weight: 600;">
       Mime type to extension
-    </n-h2>
+    </h2>
     <div style="opacity: 0.8">
       Know which file extensions are associated to a mime-type
     </div>
@@ -35,28 +35,26 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? extensionToMimeT
     />
 
     <div v-if="extensionsFound.length > 0">
-      Extensions of files with the <n-tag round :bordered="false">
+      Extensions of files with the <a-tag>
         {{ selectedMimeType }}
-      </n-tag> mime-type:
+      </a-tag> mime-type:
       <div style="margin-top: 10px">
-        <n-tag
+        <a-tag
           v-for="extension of extensionsFound"
           :key="extension"
-          round
-          :bordered="false"
-          type="primary"
+          color="blue"
           style="margin-right: 10px"
         >
           .{{ extension }}
-        </n-tag>
+        </a-tag>
       </div>
     </div>
   </c-card>
 
   <c-card>
-    <n-h2 style="margin-bottom: 0">
+    <h2 style="margin-bottom: 0; font-size: 20px; font-weight: 600;">
       File extension to mime type
-    </n-h2>
+    </h2>
     <div style="opacity: 0.8">
       Know which mime type is associated to a file extension
     </div>
@@ -69,36 +67,38 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? extensionToMimeT
     />
 
     <div v-if="selectedExtension">
-      Mime type associated to the extension <n-tag round :bordered="false">
+      Mime type associated to the extension <a-tag>
         {{ selectedExtension }}
-      </n-tag> file
+      </a-tag> file
       extension:
       <div style="margin-top: 10px">
-        <n-tag round :bordered="false" type="primary" style="margin-right: 10px">
+        <a-tag color="blue" style="margin-right: 10px">
           {{ mimeTypeFound }}
-        </n-tag>
+        </a-tag>
       </div>
     </div>
   </c-card>
 
-  <div>
-    <n-table>
-      <thead>
-        <tr>
-          <th>Mime types</th>
-          <th>Extensions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="{ mimeType, extensions } of mimeInfos" :key="mimeType">
-          <td>{{ mimeType }}</td>
-          <td>
-            <n-tag v-for="extension of extensions" :key="extension" round :bordered="false" style="margin-right: 10px">
-              .{{ extension }}
-            </n-tag>
-          </td>
-        </tr>
-      </tbody>
-    </n-table>
+  <div class="ant-table ant-table-wrapper">
+    <div class="ant-table-content">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead class="ant-table-thead">
+          <tr>
+            <th>Mime types</th>
+            <th>Extensions</th>
+          </tr>
+        </thead>
+        <tbody class="ant-table-tbody">
+          <tr v-for="{ mimeType, extensions } of mimeInfos" :key="mimeType">
+            <td>{{ mimeType }}</td>
+            <td>
+              <a-tag v-for="extension of extensions" :key="extension" style="margin-right: 10px">
+                .{{ extension }}
+              </a-tag>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>

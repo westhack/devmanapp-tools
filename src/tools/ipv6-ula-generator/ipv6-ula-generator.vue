@@ -33,10 +33,12 @@ const addressValidation = macAddressValidation(macAddress);
 
 <template>
   <div>
-    <n-alert title="Info" type="info">
-      This tool uses the first method suggested by IETF using the current timestamp plus the mac address, sha1 hashed,
-      and the lower 40 bits to generate your random ULA.
-    </n-alert>
+    <a-alert message="Info" type="info" show-icon>
+      <template #description>
+        This tool uses the first method suggested by IETF using the current timestamp plus the mac address, sha1 hashed,
+        and the lower 40 bits to generate your random ULA.
+      </template>
+    </a-alert>
 
     <c-input-text
       v-model:value="macAddress"
