@@ -14,9 +14,9 @@ Useful tools for developer and people working in IT. <a href="https://tools.devm
 
 ## Functionalities and roadmap
 
-Please check the [issues](https://github.com/westhack/devmanapp-tools/issues) to see if some feature listed to be implemented.
+Please check the [issues](https://github.com/westhack/devman-tools/issues) to see if some feature listed to be implemented.
 
-You have an idea of a tool? Submit a [feature request](https://github.com/westhack/devmanapp-tools/issues/new/choose)!
+You have an idea of a tool? Submit a [feature request](https://github.com/westhack/devman-tools/issues/new/choose)!
 
 ## Self host
 
@@ -119,7 +119,7 @@ It will create a directory in `src/tools` with the correct files, and a the impo
 
 Big thanks to all the people who have already contributed!
 
-[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/westhack/devmanapp-tools/graphs/contributors)
+[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/westhack/devman-tools/graphs/contributors)
 
 ## Credits
 

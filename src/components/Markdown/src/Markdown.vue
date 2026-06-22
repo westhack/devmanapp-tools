@@ -91,6 +91,7 @@ function init() {
     fullscreen: {
       index: 520,
     },
+    cdn: '/vditor',
     preview: {
       mode: "both",
       theme: {

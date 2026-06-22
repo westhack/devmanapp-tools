@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconBrandGithub, IconBrandX, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
+import { IconBrandGithub, IconBrandWechat, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
 import { useStyleStore } from '@/stores/style.store';
 
 const styleStore = useStyleStore();
@@ -11,7 +11,7 @@ const { isDarkTheme } = toRefs(styleStore);
     <c-button
       circle
       variant="text"
-      href="https://github.com/westhack/devmanapp-tools"
+      href="https://github.com/westhack/devman-tools"
       target="_blank"
       rel="noopener noreferrer"
       :aria-label="$t('home.nav.githubRepository')"
@@ -20,16 +20,9 @@ const { isDarkTheme } = toRefs(styleStore);
     </c-button>
   </c-tooltip>
 
-  <c-tooltip :tooltip="$t('home.nav.twitterX')" position="bottom">
-    <c-button
-      circle
-      variant="text"
-      href="https://x.com/ittoolsdottech"
-      rel="noopener"
-      target="_blank"
-      :aria-label="$t('home.nav.twitterXAccount')"
-    >
-      <component :is="IconBrandX" style="width: 25px; height: 25px; vertical-align: middle;" />
+  <c-tooltip :tooltip="$t('home.nav.wechatLabel')" position="bottom">
+    <c-button circle variant="text" to="/wechat" :aria-label="$t('home.nav.wechatLabel')">
+      <component :is="IconBrandWechat" style="width: 25px; height: 25px; vertical-align: middle;" />
     </c-button>
   </c-tooltip>
 

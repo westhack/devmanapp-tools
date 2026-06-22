@@ -15,23 +15,24 @@ home:
     p1: 给我们 Star
     githubRepository: GitHub 仓库
     p2: 关注我们的
-    twitterXAccount: Devmanapp-Tools X 账号
+    twitterXAccount: Devman-Tools X 账号
     thankYou: 感谢您的支持！
   nav:
     github: GitHub 仓库
     githubRepository: GitHub 仓库
     twitterX: Twitter 账号
-    twitterXAccount: Devmanapp-Tools X 账号
-    about: 关于 Devmanapp-Tools
+    twitterXAccount: Devman-Tools X 账号
+    about: 关于 Devman-Tools
     aboutLabel: 关于
+    wechatLabel: 微信公众号
     darkMode: 深色模式
     lightMode: 浅色模式
     mode: 颜色模式
 about:
   content: >
-    # 关于 devmanapp-tools
+    # 关于 devman-tools
 
-    `devmanapp-tools` 是一个为开发者和 IT 从业人员量身定制的实用工具箱。它汇集了开发、调试、格式化、加密等日常高频使用的线上工具，旨在提升你的工作效率。
+    `devman-tools` 是一个为开发者和 IT 从业人员量身定制的实用工具箱。它汇集了开发、调试、格式化、加密等日常高频使用的线上工具，旨在提升你的工作效率。
 
     **开源与致谢声明**
     本项目基于优秀的开源项目 [IT-Tools](https://github.com/CorentinTh/it-tools)（原作者：[Corentin Thomasset](https://corentin.tech)）进行二次开发与定制。我们在此对原作者的无私奉献表示衷心的感谢！
@@ -41,7 +42,7 @@ about:
 
     ## 技术栈
 
-    `devmanapp-tools` 继承了原项目优秀的现代化技术架构，具备极佳的响应速度和用户体验：
+    `devman-tools` 继承了原项目优秀的现代化技术架构，具备极佳的响应速度和用户体验：
 
     * **核心框架：** Vue.js (Vue 3)
     * **组件库：** Ant Design Vue
@@ -49,7 +50,7 @@ about:
 
     ## 发现 Bug 或有新需求？
 
-    * 如果你在使用 `devmanapp-tools` 的过程中发现了任何问题，或者希望加入新的工具，欢迎在我们的 [GitHub Issues](https://github.com/westhack/devmanapp-tools/issues) 提交反馈。
+    * 如果你在使用 `devman-tools` 的过程中发现了任何问题，或者希望加入新的工具，欢迎在我们的 [GitHub Issues](https://github.com/westhack/devman-tools/issues) 提交反馈。
     * 如果你对原始核心功能有更通用的建议，也欢迎前往原作者的 [IT-Tools 仓库](https://github.com/CorentinTh/it-tools) 贡献力量。
 
 404:

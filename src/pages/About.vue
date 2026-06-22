@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 
-useHead({ title: 'About - Devmanapp Tools' });
+useHead({ title: 'About - Devman Tools' });
 </script>
 
 <template>

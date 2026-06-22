@@ -38,7 +38,7 @@ const tools = computed<ToolCategory[]>(() => [
           <HeroGradient class="gradient" />
           <div class="text-wrapper">
             <div class="title">
-              DEVMANAPP - TOOLS
+              DEVMAN - TOOLS
             </div>
             <div class="divider" />
             <div class="subtitle">

@@ -14,9 +14,9 @@
 
 ## 功能特性与路线图
 
-请查看 [Issues](https://github.com/westhack/devmanapp-tools/issues) 以了解有哪些功能已被列入开发计划。
+请查看 [Issues](https://github.com/westhack/devman-tools/issues) 以了解有哪些功能已被列入开发计划。
 
-有新工具的想法？欢迎提交 [功能请求 (Feature request)](https://github.com/westhack/devmanapp-tools/issues/new/choose)！
+有新工具的想法？欢迎提交 [功能请求 (Feature request)](https://github.com/westhack/devman-tools/issues/new/choose)！
 
 ## 私有化部署 (Self host)
 
